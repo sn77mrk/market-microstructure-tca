@@ -1,8 +1,26 @@
 # market-microstructure-tca
 
+[![ci](https://github.com/sn77mrk/market-microstructure-tca/actions/workflows/ci.yml/badge.svg)](https://github.com/sn77mrk/market-microstructure-tca/actions/workflows/ci.yml)
+
 A small, tested Python toolkit for market microstructure and transaction cost analysis, built on a simulated
 limit order book. **All data is synthetic.** The point is to have tools whose output can be checked against
 mechanics that are known, because the simulator is written by the same person who writes the analysis.
+
+## Results at a glance
+
+On one simulated day the toolkit recovers what was planted: trade-sign autocorrelation of 0.403 at lag 1, where the simulator implies 0.40.
+
+Selling or buying the same order (10% of the volume) with seven strategies in 120 paired markets:
+
+| Strategy | Cost, bps of arrival price | Spread of outcomes (std) |
+|---|---|---|
+| TWAP | 1.81 | 1.53 |
+| Front-loaded | 1.78 | 1.35 |
+| Almgren-Chriss, kT = 4 | 1.89 | **1.08** |
+
+No strategy is cheaper on average, but trading earlier makes the cost 30% less uncertain. Full tables: [results/REPORT.md](results/REPORT.md).
+
+![Execution strategies](results/e2_strategies.png)
 
 ## What is in it
 
@@ -49,7 +67,7 @@ The experiments (`scripts/run_experiments.py`):
 
 ```
 mmtca/        orderbook.py  sim.py  metrics.py  tca.py
-scripts/      run_experiments.py  publish_to_github.sh
+scripts/      run_experiments.py
 tests/        28 tests
-ci/ci.yml     copy to .github/workflows/ (publish_to_github.sh does it)
+.github/     CI: tests and a quick end-to-end run on every push
 ```
